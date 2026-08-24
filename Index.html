@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Did Climate Sentiment Shift During the 2022 Heatwave? — Vennela Deshetty</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F4F6F5;
+    color: #222222;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header.hero {
+    background-color: #1F5C4A;
+    color: #ffffff;
+    padding: 70px 24px 60px;
+    text-align: center;
+  }
+  header.hero h1 {
+    font-size: 36px;
+    margin: 0 0 16px;
+    line-height: 1.25;
+  }
+  header.hero p {
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #E4EFE9;
+  }
+  section {
+    padding: 50px 0;
+    border-bottom: 1px solid #DADDDA;
+    background-color: #FFFFFF;
+  }
+  section.alt {
+    background-color: #F4F6F5;
+  }
+  h2 {
+    font-size: 24px;
+    color: #1F5C4A;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  p { margin: 0 0 16px; }
+  .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1F5C4A;
+    background-color: #E4EFE9;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  table.model-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  table.model-table th, table.model-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #DADDDA;
+  }
+  table.model-table tr.winner td {
+    font-weight: bold;
+    background-color: #E4EFE9;
+  }
+  .caption {
+    font-size: 13px;
+    color: #666666;
+    margin-top: 14px;
+    font-style: italic;
+  }
+  .chart-svg { width: 100%; height: auto; margin-top: 20px; }
+  .word-cols {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .word-col {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px;
+    border-radius: 6px;
+  }
+  .word-col.pro { background-color: #E4EFE9; }
+  .word-col.anti { background-color: #F7E9E4; }
+  .word-col h3 { margin-top: 0; }
+  .word-list { margin: 0; padding-left: 18px; }
+  .word-list li { margin-bottom: 4px; }
+  .takeaway {
+    background-color: #1F5C4A;
+    color: #ffffff;
+  }
+  .takeaway h2 { color: #ffffff; }
+  footer {
+    padding: 50px 0 70px;
+    background-color: #FFFFFF;
+  }
+  footer h3 { color: #1F5C4A; }
+  footer p { font-size: 14px; color: #444444; }
+  .credit {
+    font-size: 13px;
+    color: #777777;
+    margin-top: 30px;
+  }
+  a { color: #1F5C4A; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Did Climate Sentiment Shift During the 2022 UK Heatwave?</h1>
+  <p>A short data story looking at how public opinion on climate change, tracked through Twitter, changed around one of the UK's most extreme weather events on record.</p>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Why it matters</span>
+    <h2>Public opinion decides whether climate policy works</h2>
+    <p>A climate policy can be well designed and still fail if the public doesn't accept it. Governments usually rely on surveys to track public opinion, but surveys are slow, and by the time results come back, the mood may have already changed.</p>
+    <p>Social media moves faster. People post their real reactions to climate news and extreme weather as it happens, not weeks later. This project explores whether that stream of everyday commentary, drawn from tweets posted by people around the world, can be used to track public opinion in a more timely way.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="tag">What we did</span>
+    <h2>Teaching a computer to read tweets</h2>
+    <p>Think of it like teaching a computer by showing it lots of worked examples. We showed it 44,000 real tweets that people had already sorted, by hand, into four groups: supportive of climate action, sceptical, neutral, or a link to factual news. From those examples, the computer learned to make the same kind of judgement on its own, on tweets it had never seen before. We tried five different ways of teaching it this skill, to see which one learned best.</p>
+    <table class="model-table">
+      <tr><th>Model</th><th>Score (Macro F1)</th></tr>
+      <tr class="winner"><td>Logistic Regression</td><td>0.612</td></tr>
+      <tr><td>Random Forest</td><td>0.595</td></tr>
+      <tr><td>XGBoost</td><td>0.558</td></tr>
+      <tr><td>Naive Bayes</td><td>0.552</td></tr>
+      <tr><td>AI language model (BERT)</td><td>0.536</td></tr>
+    </table>
+    <p class="caption">The names in the left column (Logistic Regression, Random Forest, and so on) are simply the names of five different pattern-recognition methods, each with its own way of "learning" from examples. The score is a fairness-adjusted accuracy check: it only gives a model credit if it correctly identifies every type of opinion, not just the most common one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Finding 1</span>
+    <h2>The simplest model actually won</h2>
+    <p>The advanced AI language model, the type of technology related to tools like ChatGPT, came last. A much simpler and cheaper method, one that just counts distinctive words in a tweet, beat every other approach, including it.</p>
+    <p>This is a useful, practical finding: reliable climate sentiment tracking doesn't need expensive AI infrastructure. A simple model was not a compromise here. It was the best option available.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="tag">Finding 2</span>
+    <h2>Then the heatwave hit</h2>
+    <p>The winning model was then applied to a separate, new set of almost 9,000 tweets from 2022, data it had never seen before, and used to track sentiment week by week. Volume stayed roughly stable for months. Then it spiked, right as the UK recorded its first-ever 40°C day.</p>
+    <svg class="chart-svg" viewBox="0 0 640 240" role="img" aria-label="Line chart of weekly tweet volume from January to July 2022, stable for months then rising sharply in mid-July around the date the UK recorded 40 degrees Celsius.">
+      <line x1="20" y1="220" x2="620" y2="220" stroke="#CCCCCC" stroke-width="1"/>
+      <polyline fill="none" stroke="#1F5C4A" stroke-width="2.5"
+        points="20,155 66,159 112,151 158,157 204,153 250,159 296,155 342,151 389,157 435,153 481,122 527,30 573,55 619,159"/>
+      <line x1="527" y1="15" x2="527" y2="220" stroke="#B5442A" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="533" y="26" font-family="Arial" font-size="12" fill="#B5442A" font-weight="bold">40°C recorded, 19 July</text>
+      <text x="20" y="236" font-family="Arial" font-size="12" fill="#666666">Jan</text>
+      <text x="619" y="236" font-family="Arial" font-size="12" fill="#666666" text-anchor="end">Jul</text>
+    </svg>
+    <p class="caption">Predicted weekly tweet volume, January to July 2022. Volume nearly tripled the week the Met Office issued its first-ever red extreme-heat warning.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Finding 3</span>
+    <h2>More attention didn't mean more agreement</h2>
+    <p>It would be reasonable to expect a record heatwave to push opinion further toward climate concern. Instead, the data shows the opposite happening alongside it: as overall discussion grew, the share of sceptical, dismissive posts more than doubled too.</p>
+    <svg class="chart-svg" viewBox="0 0 640 230" role="img" aria-label="Bar chart showing the share of sceptical tweets by month, rising from 8 percent in January to 18 percent in July 2022.">
+      <line x1="20" y1="200" x2="620" y2="200" stroke="#CCCCCC" stroke-width="1"/>
+      <rect x="20" y="152" width="60" height="48" fill="#B7C4BC"/>
+      <text x="50" y="144" font-family="Arial" font-size="12" text-anchor="middle">8%</text>
+      <text x="50" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Jan</text>
+      <rect x="100" y="146" width="60" height="54" fill="#B7C4BC"/>
+      <text x="130" y="138" font-family="Arial" font-size="12" text-anchor="middle">9%</text>
+      <text x="130" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Feb</text>
+      <rect x="180" y="140" width="60" height="60" fill="#B7C4BC"/>
+      <text x="210" y="132" font-family="Arial" font-size="12" text-anchor="middle">10%</text>
+      <text x="210" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Mar</text>
+      <rect x="260" y="146" width="60" height="54" fill="#B7C4BC"/>
+      <text x="290" y="138" font-family="Arial" font-size="12" text-anchor="middle">9%</text>
+      <text x="290" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Apr</text>
+      <rect x="340" y="134" width="60" height="66" fill="#B7C4BC"/>
+      <text x="370" y="126" font-family="Arial" font-size="12" text-anchor="middle">11%</text>
+      <text x="370" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">May</text>
+      <rect x="420" y="122" width="60" height="78" fill="#B5442A" opacity="0.6"/>
+      <text x="450" y="114" font-family="Arial" font-size="12" text-anchor="middle">13%</text>
+      <text x="450" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Jun</text>
+      <rect x="500" y="92" width="60" height="108" fill="#B5442A"/>
+      <text x="530" y="84" font-family="Arial" font-size="12" text-anchor="middle" font-weight="bold">18%</text>
+      <text x="530" y="216" font-family="Arial" font-size="12" fill="#666666" text-anchor="middle">Jul</text>
+    </svg>
+    <p class="caption">Share of predicted sceptical tweets, by month, as a proportion of all climate-related tweets that month.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="tag">Finding 4</span>
+    <h2>Two sides, two different vocabularies</h2>
+    <p>Looking at the words people actually used, supportive and sceptical tweets barely sound like they're part of the same conversation.</p>
+    <div class="word-cols">
+      <div class="word-col pro">
+        <h3>Supportive tweets</h3>
+        <ul class="word-list">
+          <li>crisis</li><li>action</li><li>fight</li>
+          <li>urgent</li><li>future</li><li>planet</li>
+        </ul>
+      </div>
+      <div class="word-col anti">
+        <h3>Sceptical tweets</h3>
+        <ul class="word-list">
+          <li>scam</li><li>hoax</li><li>agenda</li>
+          <li>tax</li><li>control</li><li>fake</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="takeaway">
+  <div class="wrap">
+    <span class="tag" style="background-color:#ffffff; color:#1F5C4A;">The takeaway</span>
+    <h2>Extreme weather doesn't just raise the volume. It changes the conversation.</h2>
+    <p>A record-breaking heatwave didn't create one bigger, unified wave of climate concern. It created more of two different reactions happening at once, supportive and sceptical alike. That matters for anyone planning how to communicate about climate change: the moment public attention peaks is also the moment the audience is least unified.</p>
+    <p>And notably, spotting all this didn't require expensive technology. The simplest, cheapest model in the comparison was also the most accurate one.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>A few honest limitations</h3>
+    <p>The model was trained on older tweets (2015 - 2018) and tested on newer ones (2022), so some of its imprecision likely comes from language it never saw during training. It also only reflects Twitter users, who skew younger and more politically active than the public as a whole. And the 2022 data collection stops right as the heatwave peaks, so we can't yet see what happened afterwards.</p>
+
+    <p class="credit">Full technical detail, including the complete methodology and results, is available in the accompanying Research Paper.</p>
+    <p class="credit">Vennela Deshetty (A00046753) · MSc Data Analytics · Technological University Dublin</p>
+    <p class="credit">AI tools were used to support parts of this project's development, as disclosed in the accompanying Research Paper.</p>
+  </div>
+</footer>
+
+</body>
+</html>
